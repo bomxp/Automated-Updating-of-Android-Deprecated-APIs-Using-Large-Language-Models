@@ -1,7 +1,5 @@
 package com.guppy.llm
 
-import kotlinx.serialization.Serializable
-import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.*
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.OkHttpClient
@@ -12,7 +10,8 @@ import java.util.concurrent.TimeUnit
 class ClaudeClient(
     private val apiKey: String = System.getenv("ANTHROPIC_API_KEY") ?: "",
     private val model: String = "claude-sonnet-4-20250514",
-    private val maxTokens: Int = 4096
+    private val maxTokens: Int = 4096,
+    private val baseUrl: String = "https://api.anthropic.com"
 ) {
     private val client = OkHttpClient.Builder()
         .connectTimeout(60, TimeUnit.SECONDS)
@@ -39,7 +38,7 @@ class ClaudeClient(
         }
 
         val request = Request.Builder()
-            .url(API_URL)
+            .url("$baseUrl/v1/messages")
             .addHeader("x-api-key", apiKey)
             .addHeader("anthropic-version", "2023-06-01")
             .addHeader("content-type", "application/json")
@@ -60,9 +59,5 @@ class ClaudeClient(
         return content.firstOrNull()
             ?.jsonObject?.get("text")?.jsonPrimitive?.content
             ?: throw RuntimeException("No text in response content: $body")
-    }
-
-    companion object {
-        private const val API_URL = "https://api.anthropic.com/v1/messages"
     }
 }

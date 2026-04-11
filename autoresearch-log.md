@@ -6,3 +6,4 @@
 | 1 | Add FailureAnalyzer + IterativeRefiner | 77 | KEEP | +21 tests. Completes the GUPPY refinement loop. |
 | 2 | Add sample Android app + E2E integration tests | 84 | KEEP | +7 tests. Mocked LLM integration tests for full pipeline chain. |
 | 3 | Add PatchApplier with backup/restore | 96 | KEEP | +12 tests. Completes auto-fix cycle: detect -> patch -> apply. |
+| 4 | Add ReportGenerator + Pipeline integration | 108 | KEEP | +12 tests. JSON/text reports. Auto-apply and report save in Pipeline. |
