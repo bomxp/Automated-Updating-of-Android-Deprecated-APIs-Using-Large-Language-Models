@@ -5,6 +5,7 @@ import com.guppy.extractor.ContextExtractor
 import com.guppy.generator.PatchGenerator
 import com.guppy.generator.TestGenerator
 import com.guppy.model.PipelineResult
+import com.guppy.refinement.IterativeRefiner
 import com.guppy.validation.MultiApiValidator
 import java.io.File
 
@@ -13,7 +14,9 @@ class Pipeline(
     private val extractor: ContextExtractor = ContextExtractor(),
     private val patchGenerator: PatchGenerator = PatchGenerator(),
     private val testGenerator: TestGenerator = TestGenerator(),
-    private val validator: MultiApiValidator = MultiApiValidator()
+    private val validator: MultiApiValidator = MultiApiValidator(),
+    private val refiner: IterativeRefiner = IterativeRefiner(),
+    private val enableRefinement: Boolean = true
 ) {
 
     fun run(sourceDir: File): List<PipelineResult> {
@@ -83,6 +86,25 @@ class Pipeline(
 
         for (v in validations) {
             println("  API ${v.apiLevel}: ${if (v.passed) "PASS" else "FAIL - ${v.errorMessage}"}")
+        }
+
+        // Step 6: Iterative refinement if validation failed
+        if (!allPassed && enableRefinement) {
+            println("  [Step 6] Starting iterative refinement (max ${refiner.maxIterations} iterations)...")
+            val refinementResult = refiner.refine(context, patch, test, validations)
+            println("  Refinement completed in ${refinementResult.iterations} iteration(s)")
+            println("  Refinement success: ${refinementResult.success}")
+
+            return PipelineResult(
+                usage = usage,
+                patch = refinementResult.patch,
+                test = refinementResult.test,
+                validations = refinementResult.validations,
+                success = refinementResult.success,
+                failureReason = if (!refinementResult.success) {
+                    "Still failing after ${refinementResult.iterations} refinement iteration(s)"
+                } else ""
+            )
         }
 
         return PipelineResult(
