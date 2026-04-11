@@ -4,3 +4,4 @@
 |---|--------|----------------------|--------|-------|
 | 0 | Baseline: project setup + all modules + tests | 56 | KEEP | Initial implementation of all 4 core modules with unit tests |
 | 1 | Add FailureAnalyzer + IterativeRefiner | 77 | KEEP | +21 tests. Completes the GUPPY refinement loop. |
+| 2 | Add sample Android app + E2E integration tests | 84 | KEEP | +7 tests. Mocked LLM integration tests for full pipeline chain. |
