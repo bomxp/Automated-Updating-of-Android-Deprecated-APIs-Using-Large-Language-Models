@@ -1,0 +1,122 @@
+[
+  {
+    "className": "android.app.NotificationManager",
+    "methodName": "notify(int, Notification)",
+    "deprecatedSinceApi": 26,
+    "replacementApi": "NotificationChannel + NotificationManager.createNotificationChannel()",
+    "replacementSinceApi": 26,
+    "description": "Notifications require a NotificationChannel on API 26+"
+  },
+  {
+    "className": "android.preference.PreferenceManager",
+    "methodName": "getDefaultSharedPreferences(Context)",
+    "deprecatedSinceApi": 29,
+    "replacementApi": "androidx.preference.PreferenceManager.getDefaultSharedPreferences(Context)",
+    "replacementSinceApi": 1,
+    "description": "Use AndroidX PreferenceManager instead"
+  },
+  {
+    "className": "android.os.AsyncTask",
+    "methodName": "execute(Params...)",
+    "deprecatedSinceApi": 30,
+    "replacementApi": "java.util.concurrent.Executor or Kotlin Coroutines",
+    "replacementSinceApi": 1,
+    "description": "AsyncTask is deprecated, use Executor or Coroutines"
+  },
+  {
+    "className": "android.net.ConnectivityManager",
+    "methodName": "getActiveNetworkInfo()",
+    "deprecatedSinceApi": 29,
+    "replacementApi": "ConnectivityManager.getActiveNetwork() + NetworkCapabilities",
+    "replacementSinceApi": 23,
+    "description": "Use getActiveNetwork() with NetworkCapabilities on API 23+"
+  },
+  {
+    "className": "android.media.AudioManager",
+    "methodName": "setStreamVolume(int, int, int)",
+    "deprecatedSinceApi": 1,
+    "replacementApi": "AudioManager.adjustStreamVolume(int, int, int)",
+    "replacementSinceApi": 1,
+    "description": "Use adjustStreamVolume for stream volume control"
+  },
+  {
+    "className": "android.app.Fragment",
+    "methodName": "onAttach(Activity)",
+    "deprecatedSinceApi": 28,
+    "replacementApi": "androidx.fragment.app.Fragment.onAttach(Context)",
+    "replacementSinceApi": 1,
+    "description": "Use AndroidX Fragment with Context parameter"
+  },
+  {
+    "className": "android.widget.ListView",
+    "methodName": "setOnItemClickListener(OnItemClickListener)",
+    "deprecatedSinceApi": 1,
+    "replacementApi": "RecyclerView with RecyclerView.Adapter",
+    "replacementSinceApi": 1,
+    "description": "Use RecyclerView instead of ListView"
+  },
+  {
+    "className": "android.graphics.Canvas",
+    "methodName": "clipRegion(Region)",
+    "deprecatedSinceApi": 28,
+    "replacementApi": "Canvas.clipPath(Path) or Canvas.clipRect(Rect)",
+    "replacementSinceApi": 1,
+    "description": "clipRegion removed in API 28, use clipPath or clipRect"
+  },
+  {
+    "className": "android.telephony.TelephonyManager",
+    "methodName": "getDeviceId()",
+    "deprecatedSinceApi": 26,
+    "replacementApi": "TelephonyManager.getImei()",
+    "replacementSinceApi": 26,
+    "description": "Use getImei() on API 26+"
+  },
+  {
+    "className": "android.provider.Settings.Secure",
+    "methodName": "getString(ContentResolver, ANDROID_ID)",
+    "deprecatedSinceApi": 1,
+    "replacementApi": "Use per-app unique identifier or AdvertisingId",
+    "replacementSinceApi": 1,
+    "description": "ANDROID_ID behavior changed in API 26, no longer unique per device"
+  },
+  {
+    "className": "android.app.Activity",
+    "methodName": "startActivityForResult(Intent, int)",
+    "deprecatedSinceApi": 31,
+    "replacementApi": "ActivityResultLauncher.launch(Intent)",
+    "replacementSinceApi": 1,
+    "description": "Use Activity Result API (registerForActivityResult)"
+  },
+  {
+    "className": "android.app.Activity",
+    "methodName": "onActivityResult(int, int, Intent)",
+    "deprecatedSinceApi": 31,
+    "replacementApi": "ActivityResultCallback in registerForActivityResult",
+    "replacementSinceApi": 1,
+    "description": "Use Activity Result API callback"
+  },
+  {
+    "className": "android.view.View",
+    "methodName": "setBackgroundDrawable(Drawable)",
+    "deprecatedSinceApi": 16,
+    "replacementApi": "View.setBackground(Drawable)",
+    "replacementSinceApi": 16,
+    "description": "Use setBackground() on API 16+"
+  },
+  {
+    "className": "android.content.res.Resources",
+    "methodName": "getColor(int)",
+    "deprecatedSinceApi": 23,
+    "replacementApi": "Resources.getColor(int, Theme) or ContextCompat.getColor(Context, int)",
+    "replacementSinceApi": 23,
+    "description": "Use themed getColor or ContextCompat"
+  },
+  {
+    "className": "android.content.res.Resources",
+    "methodName": "getDrawable(int)",
+    "deprecatedSinceApi": 22,
+    "replacementApi": "Resources.getDrawable(int, Theme) or ContextCompat.getDrawable(Context, int)",
+    "replacementSinceApi": 22,
+    "description": "Use themed getDrawable or ContextCompat"
+  }
+]
