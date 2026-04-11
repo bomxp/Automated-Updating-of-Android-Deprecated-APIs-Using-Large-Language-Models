@@ -4,8 +4,10 @@ import com.guppy.detector.DeprecatedApiDetector
 import com.guppy.extractor.ContextExtractor
 import com.guppy.generator.PatchGenerator
 import com.guppy.generator.TestGenerator
+import com.guppy.applier.PatchApplier
 import com.guppy.model.PipelineResult
 import com.guppy.refinement.IterativeRefiner
+import com.guppy.report.ReportGenerator
 import com.guppy.validation.MultiApiValidator
 import java.io.File
 
@@ -16,7 +18,11 @@ class Pipeline(
     private val testGenerator: TestGenerator = TestGenerator(),
     private val validator: MultiApiValidator = MultiApiValidator(),
     private val refiner: IterativeRefiner = IterativeRefiner(),
-    private val enableRefinement: Boolean = true
+    private val applier: PatchApplier = PatchApplier(),
+    private val reportGenerator: ReportGenerator = ReportGenerator(),
+    private val enableRefinement: Boolean = true,
+    private val enableAutoApply: Boolean = false,
+    private val reportOutputDir: File? = null
 ) {
 
     fun run(sourceDir: File): List<PipelineResult> {
@@ -59,7 +65,28 @@ class Pipeline(
             }
         }
 
-        printSummary(results)
+        // Step 7: Apply patches if auto-apply enabled
+        if (enableAutoApply) {
+            println("\n[Step 7] Applying patches to source files...")
+            for (result in results.filter { it.success }) {
+                val applyResult = applier.apply(result)
+                if (applyResult.applied) {
+                    println("  Applied: ${applyResult.filePath}")
+                } else {
+                    println("  Skipped: ${applyResult.filePath} - ${applyResult.errorMessage}")
+                }
+            }
+        }
+
+        // Generate report
+        val report = reportGenerator.generateReport(results)
+        println(reportGenerator.toConsoleOutput(report))
+
+        if (reportOutputDir != null) {
+            reportGenerator.saveReport(report, reportOutputDir)
+            println("Report saved to: ${reportOutputDir.absolutePath}")
+        }
+
         return results
     }
 
