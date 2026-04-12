@@ -12,6 +12,13 @@ import com.guppy.validation.MultiApiValidator
 import java.io.File
 
 fun main(args: Array<String>) {
+    // Demo mode: chay pipeline voi mock responses, khong can API key
+    if (args.isNotEmpty() && args[0] == "demo") {
+        val sourceDir = if (args.size > 1) java.io.File(args[1]) else null
+        runDemo(sourceDir)
+        return
+    }
+
     val config = parseArgs(args) ?: return
 
     val client = ClaudeClient(
@@ -101,6 +108,10 @@ fun printUsage() {
         GUPPY — Automated Android Deprecated API Update Pipeline
 
         Usage: guppy <source-directory> [options]
+               guppy demo [source-directory]
+
+        Commands:
+          demo                  Chay demo tuong tac (khong can API key)
 
         Options:
           --api-key <key>       Anthropic API key (or set ANTHROPIC_API_KEY env var)
